@@ -34,7 +34,21 @@ return {
         init_options = {
           fallbackFlags = { '-std=c++17' },
         },
-        capabilities = capabilities
+        capabilities = capabilities,
+        on_attach = function(client, bufnr)
+          -- Keymap for manual formatting
+          vim.keymap.set("n", "<leader>f", function()
+            vim.lsp.buf.format({ async = true })
+          end, { buffer = bufnr })
+
+          -- Auto-format on save
+          -- vim.api.nvim_create_autocmd("BufWritePre", {
+          --   buffer = bufnr,
+          --   callback = function()
+          --     vim.lsp.buf.format()
+          --   end,
+          -- })
+        end
       })
 
       lspconfig.pyright.setup({
